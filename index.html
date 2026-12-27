@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Генератор красивых ников и необычных шрифтов онлайн — символы для игр, ТГ и TikTok</title>
+  <meta name="description" content="Бесплатный генератор красивых ников и крутых шрифтов онлайн. Преобразуй текст в редкие Unicode-шрифты, добавь символы, короны, рамки и невидимый пробел для Standoff 2, PUBG, Steam, Telegram и TikTok в 1 клик." />
+  <meta name="keywords" content="генератор ников, красивые шрифты онлайн, шрифты для ника, символы для ников, невидимый пробел, ники для игр, шрифт для тик тока, шрифт для телеграма" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Генератор красивых ников и шрифтов онлайн" />
+  <meta property="og:description" content="Создай уникальный никнейм с редкими символами и необычным шрифтом за 5 секунд. Копирование в 1 клик." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Генератор красивых ников и шрифтов онлайн</h1>
+    <p>Преврати обычный текст в стильный никнейм с редкими символами и Unicode-шрифтами для Standoff 2, PUBG, Steam, Telegram, TikTok и Discord. Нажми на любой вариант, чтобы скопировать.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('fonts', this)">✨ Красивые шрифты</button>
+    <button class="tab-btn" onclick="switchTab('nickgen', this)">🎮 Генератор игровых ников</button>
+    <button class="tab-btn" onclick="switchTab('symbols', this)">👑 Редкие символы и пробел</button>
+  </div>
+
+  <!-- ВКЛАДКА 1: ШРИФТЫ -->
+  <section id="panel-fonts" class="panel active">
+    <div class="input-box">
+      <div class="input-row">
+        <input type="text" id="textInput" placeholder="Введи ник или текст (например: Shadow или Призрак)..." value="ShadowKing" oninput="renderFonts()" />
+        <button class="btn btn-secondary" onclick="clearInput()">Очистить</button>
+      </div>
+      <div class="decor-bar">
+        <span class="decor-label">Обрамление:</span>
+        <button class="chip" onclick="setWrapper('', '')">Без рамки</button>
+        <button class="chip" onclick="setWrapper('꧁༒☬', '☬༒꧂')">꧁༒☬ ... ☬༒꧂</button>
+        <button class="chip" onclick="setWrapper('★彡[', ']彡★')">★彡[...]彡★</button>
+        <button class="chip" onclick="setWrapper('『', '』')">『...』</button>
+        <button class="chip" onclick="setWrapper('乡', '乡')">乡...乡</button>
+        <button class="chip" onclick="setWrapper('么・', '')">么・...</button>
+        <button class="chip" onclick="setWrapper('⚡ ', ' ⚡')">⚡ ... ⚡</button>
+        <button class="chip" onclick="setWrapper('ツ ', '')">ツ ...</button>
+      </div>
+    </div>
+    <div class="grid" id="fontsGrid"></div>
+  </section>
+
+  <!-- ВКЛАДКА 2: ГЕНЕРАТОР ИГРОВЫХ НИКОВ -->
+  <section id="panel-nickgen" class="panel">
+    <div class="input-box">
+      <div class="input-row">
+        <input type="text" id="nickSeed" placeholder="Своё слово (необязательно, например: Ghost)..." />
+        <select id="nickStyle">
+          <option value="cyber">Киберспорт / Pro-игрок</option>
+          <option value="dark">Тёмный / Мистика</option>
+          <option value="clean">Минимализм / Эстетика</option>
+          <option value="clan">Клановые ники с тегами</option>
+        </select>
+        <button class="btn" onclick="generateNicks()">Сгенерировать ещё</button>
+      </div>
+    </div>
+    <div class="grid" id="nicksGrid"></div>
+  </section>
+
+  <!-- ВКЛАДКА 3: СИМВОЛЫ И НЕВИДИМЫЙ ПРОБЕЛ -->
+  <section id="panel-symbols" class="panel">
+    <div class="input-box">
+      <h3 style="margin-bottom: 6px;">Невидимый пробел для ников (Standoff 2, PUBG, Brawl Stars, TG)</h3>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;">
+        Позволяет сделать пустой ник или красивый отступ между словами там, где обычный пробел запрещён.
+      </p>
+      <button class="btn" onclick="copyText('\u3164', 'Невидимый пробел (U+3164) скопирован!')">Скопировать невидимый символ</button>
+    </div>
+    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 8px;">Нажми на любой символ, чтобы скопировать в буфер обмена:</p>
+    <div class="symbols-grid" id="symbolsGrid"></div>
+  </section>
+
+  <!-- БЛОК МОНЕТИЗАЦИИ / ПРОМО -->
+  <div class="promo-banner">
+    <div>
+      <h3>🔥 Хочешь ещё больше крутых фишек для игр и оформления профиля?</h3>
+      <p>Подписывайся на наш Telegram-канал с готовыми паками ников, аватарок и гайдами.</p>
+    </div>
+    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration: none;">Перейти в канал</a>
+  </div>
+
+  <!-- SEO-БЛОК ДЛЯ ПОИСКОВИКОВ -->
+  <article class="seo-section">
+    <h2>Как сделать красивый ник со шрифтом для игр и соцсетей</h2>
+    <p>Онлайн-генератор шрифтов и никнеймов преобразует стандартные буквы в специальные символы стандарта Unicode. Такие надписи отображаются без установки сторонних программ на Android, iPhone и ПК.</p>
+    <h3>Где работают сгенерированные шрифты и символы?</h3>
+    <ul>
+      <li><strong>Мобильные и ПК-игры:</strong> Standoff 2, PUBG Mobile, Free Fire, Brawl Stars, Dota 2, Counter-Strike 2, Steam, Minecraft, Roblox.</li>
+      <li><strong>Социальные сети и мессенджеры:</strong> Telegram (имя профиля и описание), TikTok, Instagram, ВКонтакте, Discord, YouTube.</li>
+    </ul>
+    <h3>Как поставить невидимый ник в игре?</h3>
+    <p>Перейдите во вкладку <strong>«Редкие символы и пробел»</strong> и нажмите кнопку копирования невидимого символа (U+3164). Вставьте его в поле смены имени в игре — система примет его как текстовый знак, но визуально ник останется пустым.</p>
+  </article>
+</main>
+
+<div id="toast" class="toast">Скопировано в буфер обмена!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
