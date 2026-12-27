@@ -244,6 +244,6 @@ function escapeHtml(str) {
   }[m]));
 }
 
-renderFonts();
-generateNicks();
-renderSymbols();
+if (document.getElementById('fontsGrid')) renderFonts();
+if (document.getElementById('nicksGrid')) generateNicks();
+if (document.getElementById('symbolsGrid')) renderSymbols();
