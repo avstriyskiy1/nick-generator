@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Красивые ники для Standoff 2 — генератор, символы, клан-теги и невидимый пробел</title>
+  <meta name="description" content="Генератор красивых ников для Standoff 2 (Стандофф 2) онлайн. Готовые киберспорт-ники, клановые теги 乡 么 亗, редкие символы и невидимый пробел для пустого ника в 1 клик." />
+  <meta name="keywords" content="ники для стандофф 2, красивые ники standoff 2, символы для ников стандофф 2, невидимый ник стандофф 2, клан теги standoff 2" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Красивые ники и символы для Standoff 2</h1>
+    <p>Создай уникальный никнейм для Стандофф 2 с клановыми тегами, редкими Unicode-символами или скопируй невидимый пробел для пустого имени в игре.</p>
+    <nav class="nav-links">
+      <a href="index.html">Все шрифты и ники</a>
+      <a href="standoff2.html" class="current">Ники для Standoff 2</a>
+      <a href="telegram.html">Шрифты для Telegram и TikTok</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="margin-top: 24px;">
+  <!-- Быстрый невидимый пробел -->
+  <div class="input-box" style="border-color: rgba(34, 211, 238, 0.35);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <strong>👻 Невидимый пробел для пустого ника в Standoff 2:</strong>
+        <p style="font-size:0.86rem; color:var(--muted);">Нажми кнопку и вставь символ в поле смены ника в игре — имя станет полностью невидимым.</p>
+      </div>
+      <button class="btn" onclick="copyText('\u3164', 'Невидимый ник (U+3164) скопирован!')">Скопировать пустой ник</button>
+    </div>
+  </div>
+
+  <!-- Генератор ников для Стандофф -->
+  <div class="input-box">
+    <div class="input-row">
+      <input type="text" id="nickSeed" placeholder="Введи своё слово или основу ника (например: Sniper)..." oninput="generateNicks()" />
+      <select id="nickStyle" onchange="generateNicks()">
+        <option value="clan">Клановые ники с тегами (乡, 么, 亗)</option>
+        <option value="cyber">Киберспорт / Pro-игрок</option>
+        <option value="dark">Тёмный / Мистика</option>
+        <option value="clean">Минимализм / Эстетика</option>
+      </select>
+      <button class="btn" onclick="generateNicks()">Обновить список</button>
+    </div>
+  </div>
+
+  <div class="grid" id="nicksGrid"></div>
+
+  <!-- Блок популярных символов для SO2 -->
+  <h2 style="font-size: 1.2rem; margin: 28px 0 10px;">Популярные символы и клан-теги для Standoff 2</h2>
+  <div class="symbols-grid" id="symbolsGrid"></div>
+
+  <div class="promo-banner">
+    <div>
+      <h3>🔥 Бесплатные паки аватарок, ников и фишек для Standoff 2</h3>
+      <p>Забирай готовые подборки и следи за обновлениями в нашем Telegram-канале.</p>
+    </div>
+    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration: none;">Перейти в канал</a>
+  </div>
+
+  <article class="seo-section">
+    <h2>Какие символы поддерживает Standoff 2 в 2026 году</h2>
+    <p>Движок Standoff 2 корректно отображает большинство стандартных символов Unicode, включая японские и корейские знаки (乡, 么, ツ, 亗), а также математические и декоративные символы.</p>
+    <h3>Как поставить невидимый ник в Standoff 2?</h3>
+    <ul>
+      <li>Нажмите кнопку <strong>«Скопировать пустой ник»</strong> в верхней части этой страницы.</li>
+      <li>Откройте Standoff 2, перейдите в свой профиль и нажмите на иконку редактирования имени.</li>
+      <li>Вставьте скопированный символ и сохраните — если система напишет, что ник занят, вставьте символ 2 или 3 раза подряд.</li>
+    </ul>
+  </article>
+</main>
+
+<div id="toast" class="toast">Скопировано в буфер обмена!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
